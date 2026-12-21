@@ -1,16 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
   // HERO SLIDESHOW
   const slides = document.querySelectorAll(".slide");
   const dots = document.querySelectorAll(".dot");
   const nextButton = document.getElementById("nextSlide");
   const prevButton = document.getElementById("prevSlide");
-  const prefersReducedMotion = window.matchMedia(
+
+  const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
   let currentSlide = 0;
-  let slideTimer = null;
+  let slideTimer;
 
   function showSlide(index) {
     if (!slides.length) return;
@@ -26,8 +28,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function restartSlideshow() {
     clearInterval(slideTimer);
-    if (!prefersReducedMotion && slides.length > 1) {
-      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
+
+    if (!reducedMotion && slides.length > 1) {
+      slideTimer = setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 5000);
     }
   }
 
@@ -50,13 +55,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   restartSlideshow();
 
-  // DARK AND LIGHT THEME
+
+  // DARK / LIGHT THEME
   const themeToggle = document.getElementById("themeToggle");
 
   function updateThemeButton() {
     if (!themeToggle) return;
+
     const isLight = document.body.classList.contains("light-theme");
+
     themeToggle.textContent = isLight ? "☾" : "☼";
+
     themeToggle.setAttribute(
       "aria-label",
       isLight ? "Switch to dark theme" : "Switch to light theme"
@@ -64,17 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   try {
-    if (localStorage.getItem("portfolioTheme") === "light") {
+    const savedTheme = localStorage.getItem("portfolioTheme");
+
+    if (savedTheme === "light") {
       document.body.classList.add("light-theme");
     }
   } catch (error) {
-    console.warn("Theme preference could not be loaded.");
+    console.warn("Theme preference unavailable.");
   }
 
   updateThemeButton();
 
   themeToggle?.addEventListener("click", () => {
     document.body.classList.toggle("light-theme");
+
     const theme = document.body.classList.contains("light-theme")
       ? "light"
       : "dark";
@@ -88,20 +100,24 @@ document.addEventListener("DOMContentLoaded", () => {
     updateThemeButton();
   });
 
+
   // MOBILE NAVIGATION
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   function closeMobileMenu() {
     if (!navLinks || !menuToggle) return;
+
     navLinks.classList.remove("show");
     menuToggle.textContent = "☰";
     menuToggle.setAttribute("aria-expanded", "false");
   }
 
   if (menuToggle && navLinks) {
+
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("show");
+
       menuToggle.textContent = isOpen ? "✕" : "☰";
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
@@ -120,20 +136,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMobileMenu();
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 700) closeMobileMenu();
+      if (window.innerWidth > 700) {
+        closeMobileMenu();
+      }
     });
   }
 
+
   // SCROLL REVEAL
   const revealElements = document.querySelectorAll(
-    ".section-heading, .about-content, .skill-card, .project-card, .service-card, .journey-item, .github-card, .achievement-card, .contact-links"
+    ".section-heading, .about-content, .skill-card, .project-card, .service-card, .journey-item, .github-card, .achievement-card, .contact-card"
   );
 
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  if ("IntersectionObserver" in window && !reducedMotion) {
+
     const observer = new IntersectionObserver(
       (entries, currentObserver) => {
         entries.forEach(entry => {
@@ -150,15 +172,21 @@ document.addEventListener("DOMContentLoaded", () => {
       element.classList.add("reveal");
       observer.observe(element);
     });
+
   } else {
-    revealElements.forEach(element => element.classList.add("visible"));
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
   }
+
 
   // CURRENT YEAR
   const currentYear = document.getElementById("currentYear");
+
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
 
-  console.log("Bhumi's Professional Portfolio Loaded Successfully!");
+  console.log("Bhumi Portfolio Loaded Successfully!");
+
 });
