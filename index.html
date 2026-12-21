@@ -2,560 +2,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Bhumi Sharma | Developer Portfolio</title>
-    <meta name="description" content="Bhumi Sharma's professional developer portfolio featuring Python projects, web development skills and experience.">
-    <meta name="author" content="Bhumi Sharma">
-    <meta name="theme-color" content="#0B1220">
-
-    <link rel="icon" href="favicon.png" type="image/png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bhumi Sharma - Python and Web Developer Portfolio.">
+  <title>Bhumi Sharma | Developer Portfolio</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header class="navbar">
-    <a href="#home" class="logo">Bhumi<span>.</span></a>
-
-    <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#services">Services</a>
-        <a href="#journey">Journey</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☼</button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-    </div>
+  <a href="#home" class="logo">Bhumi<span>.</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#journey">Journey</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" aria-label="Switch theme">☼</button>
+    <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
 </header>
 
 <main>
-
-<!-- HERO -->
-<section class="hero" id="home">
-
-    <div class="hero-content">
-        <p class="eyebrow">WELCOME TO MY DIGITAL SPACE</p>
-
-        <div class="slides">
-
-            <article class="slide active">
-                <p class="slide-number">01 / 03</p>
-                <h1>Hi, I'm <span>Bhumi Sharma</span></h1>
-                <h2>Python Developer</h2>
-                <p class="hero-description">
-                    I build practical applications and solve problems
-                    through clean and structured code.
-                </p>
-            </article>
-
-            <article class="slide">
-                <p class="slide-number">02 / 03</p>
-                <h1>Building for the <span>Web</span></h1>
-                <h2>Web Development Learner</h2>
-                <p class="hero-description">
-                    Currently developing my skills in HTML, CSS,
-                    JavaScript and React.
-                </p>
-            </article>
-
-            <article class="slide">
-                <p class="slide-number">03 / 03</p>
-                <h1>Ideas into <span>Projects</span></h1>
-                <h2>Future Full Stack Developer</h2>
-                <p class="hero-description">
-                    Exploring new technologies and continuously
-                    improving my development skills.
-                </p>
-            </article>
-
-        </div>
-
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">
-                Explore My Work <i class="fas fa-arrow-right"></i>
-            </a>
-
-            <a href="#contact" class="btn btn-outline">Let's Connect</a>
-
-            <a href="Bhumi-Resume.pdf" class="btn btn-outline" download>
-                <i class="fas fa-download"></i> Download Resume
-            </a>
-        </div>
-
-        <div class="slider-controls">
-            <button id="prevSlide" aria-label="Previous slide">
-                <i class="fas fa-arrow-left"></i>
-            </button>
-
-            <div class="slider-dots">
-                <button class="dot active" aria-label="Slide 1"></button>
-                <button class="dot" aria-label="Slide 2"></button>
-                <button class="dot" aria-label="Slide 3"></button>
-            </div>
-
-            <button id="nextSlide" aria-label="Next slide">
-                <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+    <div class="slides">
+      <div class="slide active">
+        <h1>Hi, I'm <span>Bhumi Sharma</span></h1>
+        <h2>Python Developer</h2>
+        <p>I enjoy building practical solutions through programming and technology.</p>
+      </div>
+      <div class="slide">
+        <h1>Creative <span>Web Developer</span></h1>
+        <h2>Building modern digital experiences</h2>
+        <p>Currently growing my skills in web development and creating responsive websites.</p>
+      </div>
+      <div class="slide">
+        <h1>Future <span>Full Stack Developer</span></h1>
+        <h2>Always learning. Always building.</h2>
+        <p>Exploring software development, AI and the technologies shaping the future.</p>
+      </div>
     </div>
-
-    <div class="hero-visual">
-        <div class="visual-glow"></div>
-
-        <div class="profile-placeholder">
-            <img src="bhumi-photo.png" alt="Bhumi Sharma professional portrait">
-        </div>
-
-        <div class="floating-card card-one">
-            <span><i class="fas fa-code"></i></span>
-            Python Development
-        </div>
-
-        <div class="floating-card card-two">
-            <span><i class="fas fa-laptop-code"></i></span>
-            Building Projects
-        </div>
+    <div class="slider-controls">
+      <button id="prevSlide" aria-label="Previous slide">←</button>
+      <div class="slider-dots">
+        <button class="dot active" aria-label="Slide 1"></button>
+        <button class="dot" aria-label="Slide 2"></button>
+        <button class="dot" aria-label="Slide 3"></button>
+      </div>
+      <button id="nextSlide" aria-label="Next slide">→</button>
     </div>
-
-    <div class="hero-bottom">
-        <span>CREATIVITY</span>
-        <div class="scroll-line"></div>
-        <span>CODE</span>
-        <div class="scroll-line"></div>
-        <span>GROWTH</span>
+    <div class="hero-buttons">
+      <a class="btn primary-btn" href="#projects">Explore My Work</a>
+      <a class="btn secondary-btn" href="Bhumi-Resume.pdf" target="_blank" rel="noopener">View Resume</a>
     </div>
-
+  </div>
+  <div class="hero-image">
+    <div class="profile-placeholder">
+      <img src="bhumi-photo.png" alt="Bhumi Sharma">
+    </div>
+    <span class="image-decoration"></span>
+  </div>
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
-
-    <div class="section-heading">
-        <p class="eyebrow">GET TO KNOW ME</p>
-        <h2>About <span>Me</span></h2>
-        <p>A little introduction to my journey and goals.</p>
+<section id="about" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">GET TO KNOW ME</p>
+    <h2>About <span>Me</span></h2>
+  </div>
+  <div class="about-content">
+    <div class="about-text">
+      <h3>Turning ideas into meaningful digital experiences.</h3>
+      <p>I'm a BA student and aspiring developer passionate about programming, web development and technology. I have completed my Python development learning and am currently expanding my web development skills.</p>
+      <p>I enjoy learning by building projects, solving problems and exploring new tools. My long-term goal is to grow into a skilled full-stack and AI-focused developer.</p>
+      <a href="#contact" class="btn primary-btn">Let's Connect</a>
     </div>
-
-    <div class="about-content">
-
-        <div class="about-photo">
-            <div class="photo-placeholder">
-                <img src="bhumi-photo.png" alt="Bhumi Sharma">
-            </div>
-        </div>
-
-        <div class="about-text">
-            <h3>Learning, Building & Growing</h3>
-
-            <p>
-                I'm a developer focused on learning through practical projects.
-                I have completed my Python development learning journey and
-                built projects to apply my skills.
-            </p>
-
-            <p>
-                I'm currently learning web development, including HTML, CSS,
-                JavaScript and React. My long-term goal is to grow into a
-                Full Stack Developer and explore AI and emerging technologies.
-            </p>
-
-            <p>
-                I'm interested in internship opportunities, entry-level roles
-                and freelance projects where I can contribute, learn and grow.
-            </p>
-
-            <div class="about-highlights">
-                <div>
-                    <strong>Python</strong>
-                    <span>Completed Learning</span>
-                </div>
-                <div>
-                    <strong>Web</strong>
-                    <span>Currently Learning</span>
-                </div>
-                <div>
-                    <strong>Projects</strong>
-                    <span>Hands-on Practice</span>
-                </div>
-            </div>
-
-            <a href="#contact" class="text-link">
-                Let's work together <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
+    <div class="about-highlights">
+      <div class="highlight-card"><strong>Python</strong><span>Development completed</span></div>
+      <div class="highlight-card"><strong>Web Development</strong><span>Currently learning</span></div>
+      <div class="highlight-card"><strong>AI & Technology</strong><span>Future learning goals</span></div>
     </div>
+  </div>
 </section>
 
-<!-- SKILLS -->
-<section class="section" id="skills">
-
-    <div class="section-heading">
-        <p class="eyebrow">WHAT I WORK WITH</p>
-        <h2>Technical <span>Skills</span></h2>
-        <p>Technologies I'm learning and using in my projects.</p>
-    </div>
-
-    <div class="skill-category">
-        <h3><i class="fas fa-terminal"></i> Programming</h3>
-
-        <div class="skills-grid">
-            <article class="skill-card">
-                <span>Py</span>
-                <h4>Python</h4>
-                <p>Completed learning and practical projects.</p>
-            </article>
-
-            <article class="skill-card">
-                <span>JS</span>
-                <h4>JavaScript</h4>
-                <p>Programming concepts, DOM and events.</p>
-            </article>
-        </div>
-    </div>
-
-    <div class="skill-category">
-        <h3><i class="fas fa-globe"></i> Web Development</h3>
-
-        <div class="skills-grid">
-            <article class="skill-card">
-                <span>H</span>
-                <h4>HTML</h4>
-                <p>Website structure and semantic markup.</p>
-            </article>
-
-            <article class="skill-card">
-                <span>C</span>
-                <h4>CSS</h4>
-                <p>Styling and responsive layouts.</p>
-            </article>
-
-            <article class="skill-card">
-                <span>R</span>
-                <h4>React</h4>
-                <p>Part of my ongoing learning roadmap.</p>
-            </article>
-        </div>
-    </div>
-
-    <div class="skill-category">
-        <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
-
-        <div class="skills-grid">
-            <article class="skill-card">
-                <span><i class="fab fa-github"></i></span>
-                <h4>GitHub</h4>
-                <p>Project repositories and code sharing.</p>
-            </article>
-
-            <article class="skill-card">
-                <span><i class="fas fa-code"></i></span>
-                <h4>VS Code</h4>
-                <p>Development environment.</p>
-            </article>
-        </div>
-    </div>
-
+<section id="skills" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">WHAT I WORK WITH</p>
+    <h2>My <span>Skills</span></h2>
+  </div>
+  <div class="skills-grid">
+    <article class="skill-card"><div class="skill-icon">🐍</div><h3>Python</h3><p>Core programming, logic and automation.</p></article>
+    <article class="skill-card"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Semantic structure and accessible webpages.</p></article>
+    <article class="skill-card"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Responsive layouts and modern styling.</p></article>
+    <article class="skill-card"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>Learning interactive web experiences.</p></article>
+    <article class="skill-card"><div class="skill-icon">🛠️</div><h3>Git & GitHub</h3><p>Project version control and repositories.</p></article>
+    <article class="skill-card"><div class="skill-icon">💻</div><h3>Web Development</h3><p>Building and improving web projects.</p></article>
+  </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="section projects-section" id="projects">
+<section id="projects" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">MY SELECTED WORK</p>
+    <h2>Featured <span>Projects</span></h2>
+    <p>Projects that reflect my learning, creativity and practical development skills.</p>
+  </div>
+  <div class="projects-grid">
 
-    <div class="section-heading">
-        <p class="eyebrow">SELECTED WORK</p>
-        <h2>Featured <span>Projects</span></h2>
-        <p>Practical projects built during my development journey.</p>
-    </div>
+    <article class="project-card featured-project">
+      <div class="project-visual voguea-visual"><span>V</span><small>VOGUEA · LUXURY FASHION</small></div>
+      <div class="project-info">
+        <div class="project-top"><span class="project-label">Featured Project</span><span class="project-number">01</span></div>
+        <h3>VOGUEA</h3>
+        <p>A luxury fashion e-commerce experience featuring product collections, search, filters, wishlist, cart, checkout demo and an admin dashboard.</p>
+        <div class="project-tags"><span>React</span><span>JavaScript</span><span>Express</span><span>Supabase</span></div>
+        <div class="project-links">
+          <a href="https://voguea-live.vercel.app" target="_blank" rel="noopener">Live Website ↗</a>
+          <a href="https://github.com/bhumi-learning/VOGUEA" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="project-note">Note: Checkout uses a demo payment flow.</p>
+      </div>
+    </article>
 
-    <div class="projects-grid">
+    <article class="project-card">
+      <div class="project-visual"><span>01</span></div>
+      <div class="project-info">
+        <div class="project-top"><span class="project-label">Python Project</span><span class="project-number">02</span></div>
+        <h3>Smart File Organizer</h3>
+        <p>A Python project designed to organize files into categories and make file management easier.</p>
+        <div class="project-tags"><span>Python</span><span>Automation</span><span>File Handling</span></div>
+        <div class="project-links"><a href="https://github.com/bhumi-learning/Smart_File_Organizer" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </article>
 
-        <article class="project-card">
-            <div class="project-visual">
-                <i class="fas fa-folder-open"></i>
-            </div>
-            <div class="project-top">
-                <span>PYTHON</span><span>01</span>
-            </div>
-            <h3>Smart File Organizer</h3>
-            <p>A Python application focused on organizing files and simplifying file management.</p>
-            <div class="project-tags">
-                <span>Python</span><span>Automation</span>
-            </div>
-            <a href="https://github.com/bhumi-learning/Smart_File_Organizer" target="_blank" rel="noopener noreferrer">
-                View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-            </a>
-        </article>
+    <article class="project-card">
+      <div class="project-visual"><span>02</span></div>
+      <div class="project-info">
+        <div class="project-top"><span class="project-label">Python Project</span><span class="project-number">03</span></div>
+        <h3>Currency Exchange Monitor</h3>
+        <p>A currency monitoring project that works with exchange-rate information.</p>
+        <div class="project-tags"><span>Python</span><span>API</span><span>Currency</span></div>
+        <div class="project-links"><a href="https://github.com/bhumi-learning/Currency_Exchange_Monitor" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </article>
 
-        <article class="project-card">
-            <div class="project-visual">
-                <i class="fas fa-coins"></i>
-            </div>
-            <div class="project-top">
-                <span>PYTHON</span><span>02</span>
-            </div>
-            <h3>Currency Exchange Monitor</h3>
-            <p>A Python project for monitoring currency exchange information and rate changes.</p>
-            <div class="project-tags">
-                <span>Python</span><span>API</span>
-            </div>
-            <a href="https://github.com/bhumi-learning/Currency_Exchange_Monitor" target="_blank" rel="noopener noreferrer">
-                View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-            </a>
-        </article>
+    <article class="project-card">
+      <div class="project-visual"><span>03</span></div>
+      <div class="project-info">
+        <div class="project-top"><span class="project-label">Web Project</span><span class="project-number">04</span></div>
+        <h3>Research Mate</h3>
+        <p>A research-focused project created to support a more organized research workflow.</p>
+        <div class="project-tags"><span>Web Development</span><span>JavaScript</span></div>
+        <div class="project-links"><a href="https://github.com/bhumi-learning/ResearchMate" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </article>
 
-        <article class="project-card">
-            <div class="project-visual">
-                <i class="fas fa-magnifying-glass"></i>
-            </div>
-            <div class="project-top">
-                <span>PROJECT</span><span>03</span>
-            </div>
-            <h3>ResearchMate</h3>
-            <p>A web research assistant project with search results and research-focused features.</p>
-            <div class="project-tags">
-                <span>JavaScript</span><span>Node.js</span>
-            </div>
-            <a href="https://github.com/bhumi-learning/ResearchMate" target="_blank" rel="noopener noreferrer">
-                View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-            </a>
-        </article>
+    <article class="project-card">
+      <div class="project-visual"><span>04</span></div>
+      <div class="project-info">
+        <div class="project-top"><span class="project-label">Web Project</span><span class="project-number">05</span></div>
+        <h3>Study Mate AI</h3>
+        <p>A study-focused project exploring how technology can support learning.</p>
+        <div class="project-tags"><span>Web Development</span><span>AI</span></div>
+        <div class="project-links"><a href="https://github.com/bhumi-learning/StudyMate-AI" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </article>
 
-        <article class="project-card">
-            <div class="project-visual">
-                <i class="fas fa-brain"></i>
-            </div>
-            <div class="project-top">
-                <span>PROJECT</span><span>04</span>
-            </div>
-            <h3>StudyMate AI</h3>
-            <p>An AI-powered study assistant project exploring technology for learning support.</p>
-            <div class="project-tags">
-                <span>AI</span><span>JavaScript</span>
-            </div>
-            <a href="https://github.com/bhumi-learning/StudyMate-AI" target="_blank" rel="noopener noreferrer">
-                View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-            </a>
-        </article>
-
-    </div>
-
-    <div class="section-cta">
-        <a href="https://github.com/bhumi-learning" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            Explore All GitHub Projects <i class="fab fa-github"></i>
-        </a>
-    </div>
-
+  </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-
-    <div class="section-heading">
-        <p class="eyebrow">HOW I CAN CONTRIBUTE</p>
-        <h2>Areas of <span>Interest</span></h2>
-        <p>Areas where I'm developing practical skills.</p>
-    </div>
-
-    <div class="services-grid">
-        <article class="service-card">
-            <span><i class="fas fa-code"></i> 01</span>
-            <h3>Python Development</h3>
-            <p>Python applications, scripts and automation projects.</p>
-        </article>
-
-        <article class="service-card">
-            <span><i class="fas fa-laptop-code"></i> 02</span>
-            <h3>Web Development</h3>
-            <p>Learning responsive websites and modern frontend technologies.</p>
-        </article>
-
-        <article class="service-card">
-            <span><i class="fas fa-lightbulb"></i> 03</span>
-            <h3>Problem Solving</h3>
-            <p>Breaking down problems and building practical solutions.</p>
-        </article>
-    </div>
-
+<section id="services" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">HOW I CAN CONTRIBUTE</p>
+    <h2>What I <span>Can Do</span></h2>
+  </div>
+  <div class="services-grid">
+    <article class="service-card"><div class="service-icon">🌐</div><h3>Web Development</h3><p>Creating clean, responsive and user-friendly webpages.</p></article>
+    <article class="service-card"><div class="service-icon">🐍</div><h3>Python Projects</h3><p>Building beginner-friendly Python applications and automation projects.</p></article>
+    <article class="service-card"><div class="service-icon">✨</div><h3>Creative Solutions</h3><p>Learning new technologies and turning ideas into practical projects.</p></article>
+  </div>
 </section>
 
-<!-- LEARNING JOURNEY -->
-<section class="section" id="journey">
-
-    <div class="section-heading">
-        <p class="eyebrow">MY ROADMAP</p>
-        <h2>Learning <span>Journey</span></h2>
-        <p>My current progress and future learning goals.</p>
-    </div>
-
-    <div class="journey-content">
-
-        <div class="journey-item completed">
-            <span><i class="fas fa-check-circle"></i></span>
-            <div>
-                <h3>Python Development</h3>
-                <p>Completed · Practical projects</p>
-            </div>
-            <small>Completed</small>
-        </div>
-
-        <div class="journey-item current">
-            <span><i class="fas fa-laptop-code"></i></span>
-            <div>
-                <h3>Web Development</h3>
-                <p>HTML, CSS, JavaScript and React</p>
-            </div>
-            <small>In Progress</small>
-        </div>
-
-        <div class="journey-item">
-            <span><i class="fas fa-code-branch"></i></span>
-            <div>
-                <h3>Data Structures & Algorithms</h3>
-                <p>Problem solving and coding fundamentals</p>
-            </div>
-            <small>Upcoming</small>
-        </div>
-
-        <div class="journey-item">
-            <span><i class="fas fa-gears"></i></span>
-            <div>
-                <h3>Software Engineering Skills</h3>
-                <p>Engineering practices and development skills</p>
-            </div>
-            <small>Upcoming</small>
-        </div>
-
-        <div class="journey-item">
-            <span><i class="fas fa-robot"></i></span>
-            <div>
-                <h3>AI, ML & Generative AI</h3>
-                <p>Artificial intelligence and LLM engineering</p>
-            </div>
-            <small>Upcoming</small>
-        </div>
-
-        <div class="journey-item">
-            <span><i class="fas fa-cloud"></i></span>
-            <div>
-                <h3>Cloud, DevOps & System Design</h3>
-                <p>AWS/Azure, DevOps and system architecture</p>
-            </div>
-            <small>Upcoming</small>
-        </div>
-
-    </div>
+<section id="journey" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">MY LEARNING PATH</p>
+    <h2>Learning <span>Journey</span></h2>
+  </div>
+  <div class="journey-list">
+    <article class="journey-item"><span class="journey-dot"></span><div><span class="journey-status">Completed</span><h3>Python Development</h3><p>Completed my Python development learning and built practical projects.</p></div></article>
+    <article class="journey-item"><span class="journey-dot"></span><div><span class="journey-status current">In Progress</span><h3>Web Development</h3><p>Learning web technologies and building responsive websites.</p></div></article>
+    <article class="journey-item"><span class="journey-dot"></span><div><span class="journey-status">Upcoming</span><h3>DSA & Software Engineering</h3><p>Planning to strengthen problem-solving and software engineering foundations.</p></div></article>
+    <article class="journey-item"><span class="journey-dot"></span><div><span class="journey-status">Future Goal</span><h3>AI, LLMs, Cloud & System Design</h3><p>My long-term roadmap includes AI/ML, Generative AI, LLM Engineering, Cloud, DevOps and System Design.</p></div></article>
+  </div>
 </section>
 
-<!-- GITHUB -->
-<section class="section github-section" id="github">
-
-    <div class="section-heading">
-        <p class="eyebrow">CODE & CONTRIBUTIONS</p>
-        <h2>My GitHub <span>Profile</span></h2>
-        <p>Explore my repositories and development work.</p>
+<section id="github" class="section">
+  <div class="github-card">
+    <div>
+      <p class="eyebrow">EXPLORE MY CODE</p>
+      <h2>Find me on <span>GitHub</span></h2>
+      <p>Explore my repositories, projects and development journey.</p>
     </div>
-
-    <div class="github-card">
-        <div class="github-icon">
-            <i class="fab fa-github"></i>
-        </div>
-        <div>
-            <h3>bhumi-learning</h3>
-            <p>My project repositories and coding journey.</p>
-            <a href="https://github.com/bhumi-learning" target="_blank" rel="noopener noreferrer" class="text-link">
-                Visit GitHub Profile <i class="fas fa-arrow-up-right-from-square"></i>
-            </a>
-        </div>
-    </div>
-
+    <a class="btn primary-btn" href="https://github.com/bhumi-learning" target="_blank" rel="noopener">Visit GitHub ↗</a>
+  </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
-<section class="section" id="achievements">
-
-    <div class="section-heading">
-        <p class="eyebrow">PROGRESS & DEVELOPMENT</p>
-        <h2>Achievements & <span>Certifications</span></h2>
-        <p>A transparent view of my learning progress.</p>
-    </div>
-
-    <div class="achievement-grid">
-
-        <article class="achievement-card">
-            <i class="fas fa-laptop-code"></i>
-            <h3>Python Development</h3>
-            <p>Completed self-learning and applied Python concepts through practical projects.</p>
-            <span class="status-label">Learning Completed</span>
-        </article>
-
-        <article class="achievement-card">
-            <i class="fas fa-globe"></i>
-            <h3>Web Development</h3>
-            <p>Currently learning HTML, CSS, JavaScript and React through hands-on development.</p>
-            <span class="status-label">In Progress</span>
-        </article>
-
-        <article class="achievement-card certification-coming">
-            <i class="fas fa-award"></i>
-            <h3>Professional Certifications</h3>
-            <p>Preparing for industry-recognized certifications in Python and Web Development.</p>
-            <span class="status-label">Coming Soon</span>
-        </article>
-
-    </div>
-
+<section id="achievements" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">MILESTONES & LEARNING</p>
+    <h2>Achievements & <span>Certifications</span></h2>
+  </div>
+  <div class="achievements-grid">
+    <article class="achievement-card">
+      <div class="achievement-icon">🏅</div>
+      <span class="project-label">Adobe Training Program</span>
+      <h3>Making Accessible Designs</h3>
+      <p>Certificate of Completion under the Skill For All program, an initiative by Ladli Foundation Trust in partnership with Adobe Digital Academy.</p>
+      <p class="certificate-date">19 December 2026</p>
+      <p class="certificate-id">UDIN: 007449477494</p>
+      <a class="btn primary-btn certificate-btn" href="certificates/adobe-accessible-designs.pdf" target="_blank" rel="noopener">View Certificate ↗</a>
+    </article>
+    <article class="achievement-card">
+      <div class="achievement-icon">🐍</div>
+      <span class="project-label">Learning Milestone</span>
+      <h3>Python Development</h3>
+      <p>Completed Python development learning and applied the concepts in practical projects.</p>
+    </article>
+    <article class="achievement-card">
+      <div class="achievement-icon">💻</div>
+      <span class="project-label">Currently Learning</span>
+      <h3>Web Development</h3>
+      <p>Continuing to build my skills through hands-on web development projects.</p>
+    </article>
+  </div>
 </section>
 
-<!-- CONTACT -->
-<section class="section contact-section" id="contact">
-
-    <div class="section-heading">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Have a Project in <span>Mind?</span></h2>
-        <p>I'm open to internship opportunities, entry-level roles and freelance collaborations.</p>
-    </div>
-
+<section id="contact" class="section">
+  <div class="section-heading">
+    <p class="eyebrow">LET'S CONNECT</p>
+    <h2>Get In <span>Touch</span></h2>
+    <p>I'm open to learning opportunities, internships and suitable project collaborations.</p>
+  </div>
+  <div class="contact-card">
+    <h3>Have an opportunity or idea?</h3>
+    <p>Feel free to reach out. I'd love to connect and learn more.</p>
     <div class="contact-links">
-
-        <a href="mailto:bhumi01331@gmail.com">
-            <i class="fas fa-envelope"></i> Email Me
-        </a>
-
-        <a href="https://www.linkedin.com/in/bhumi-sharma-8a285b435/" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
-
-        <a href="https://github.com/bhumi-learning" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-github"></i> GitHub
-        </a>
-
+      <a href="mailto:bhumi01331@gmail.com">✉ bhumi01331@gmail.com</a>
+      <a href="https://www.linkedin.com/in/bhumi-sharma-8a285b435/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/bhumi-learning" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-
+  </div>
 </section>
-
 </main>
 
 <footer class="footer">
-    <a href="#home" class="logo">Bhumi<span>.</span></a>
-    <p>Designed & built with care by Bhumi Sharma.</p>
-    <p>© <span id="currentYear"></span> All rights reserved.</p>
+  <a href="#home" class="logo">Bhumi<span>.</span></a>
+  <p>Designed & built by Bhumi Sharma</p>
+  <p>© <span id="currentYear"></span> Bhumi Sharma. All rights reserved.</p>
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>

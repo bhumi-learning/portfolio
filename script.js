@@ -1,226 +1,164 @@
 
-// ==========================================
-// BHUMI PORTFOLIO - JAVASCRIPT
-// ==========================================
-
 document.addEventListener("DOMContentLoaded", () => {
+  // HERO SLIDESHOW
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".dot");
+  const nextButton = document.getElementById("nextSlide");
+  const prevButton = document.getElementById("prevSlide");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-    // 1. HERO SLIDESHOW
+  let currentSlide = 0;
+  let slideTimer = null;
 
-    const slides = document.querySelectorAll(".slide");
-    const dots = document.querySelectorAll(".dot");
-    const nextButton = document.getElementById("nextSlide");
-    const prevButton = document.getElementById("prevSlide");
+  function showSlide(index) {
+    if (!slides.length) return;
 
-    let currentSlide = 0;
-    let slideTimer = null;
+    slides[currentSlide]?.classList.remove("active");
+    dots[currentSlide]?.classList.remove("active");
 
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+    currentSlide = (index + slides.length) % slides.length;
 
-    function showSlide(index) {
-        if (!slides.length) return;
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide]?.classList.add("active");
+  }
 
-        slides[currentSlide].classList.remove("active");
-        if (dots[currentSlide]) {
-            dots[currentSlide].classList.remove("active");
-        }
-
-        currentSlide = (index + slides.length) % slides.length;
-
-        slides[currentSlide].classList.add("active");
-
-        if (dots[currentSlide]) {
-            dots[currentSlide].classList.add("active");
-        }
+  function restartSlideshow() {
+    clearInterval(slideTimer);
+    if (!prefersReducedMotion && slides.length > 1) {
+      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
     }
+  }
 
-    function nextSlide() {
-        showSlide(currentSlide + 1);
-    }
-
-    function prevSlide() {
-        showSlide(currentSlide - 1);
-    }
-
-    function restartSlideshow() {
-        clearInterval(slideTimer);
-
-        if (!prefersReducedMotion && slides.length > 1) {
-            slideTimer = setInterval(nextSlide, 5000);
-        }
-    }
-
-    if (nextButton) {
-        nextButton.addEventListener("click", () => {
-            nextSlide();
-            restartSlideshow();
-        });
-    }
-
-    if (prevButton) {
-        prevButton.addEventListener("click", () => {
-            prevSlide();
-            restartSlideshow();
-        });
-    }
-
-    dots.forEach((dot, index) => {
-        dot.addEventListener("click", () => {
-            showSlide(index);
-            restartSlideshow();
-        });
-    });
-
+  nextButton?.addEventListener("click", () => {
+    showSlide(currentSlide + 1);
     restartSlideshow();
+  });
 
+  prevButton?.addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+    restartSlideshow();
+  });
 
-    // 2. DARK AND LIGHT MODE
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+      restartSlideshow();
+    });
+  });
 
-    const themeToggle = document.getElementById("themeToggle");
+  restartSlideshow();
 
-    function updateThemeButton() {
-        if (!themeToggle) return;
+  // DARK AND LIGHT THEME
+  const themeToggle = document.getElementById("themeToggle");
 
-        const isLight = document.body.classList.contains("light-theme");
+  function updateThemeButton() {
+    if (!themeToggle) return;
+    const isLight = document.body.classList.contains("light-theme");
+    themeToggle.textContent = isLight ? "☾" : "☼";
+    themeToggle.setAttribute(
+      "aria-label",
+      isLight ? "Switch to dark theme" : "Switch to light theme"
+    );
+  }
 
-        themeToggle.textContent = isLight ? "☾" : "☼";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            isLight ? "Switch to dark theme" : "Switch to light theme"
-        );
+  try {
+    if (localStorage.getItem("portfolioTheme") === "light") {
+      document.body.classList.add("light-theme");
     }
+  } catch (error) {
+    console.warn("Theme preference could not be loaded.");
+  }
 
-    const savedTheme = localStorage.getItem("portfolioTheme");
+  updateThemeButton();
 
-    if (savedTheme === "light") {
-        document.body.classList.add("light-theme");
+  themeToggle?.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+    const theme = document.body.classList.contains("light-theme")
+      ? "light"
+      : "dark";
+
+    try {
+      localStorage.setItem("portfolioTheme", theme);
+    } catch (error) {
+      console.warn("Theme preference could not be saved.");
     }
 
     updateThemeButton();
+  });
 
-    if (themeToggle) {
-        themeToggle.addEventListener("click", () => {
-            document.body.classList.toggle("light-theme");
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
-            const isLight = document.body.classList.contains("light-theme");
+  function closeMobileMenu() {
+    if (!navLinks || !menuToggle) return;
+    navLinks.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
 
-            localStorage.setItem(
-                "portfolioTheme",
-                isLight ? "light" : "dark"
-            );
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-            updateThemeButton();
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMobileMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 700) closeMobileMenu();
+    });
+  }
+
+  // SCROLL REVEAL
+  const revealElements = document.querySelectorAll(
+    ".section-heading, .about-content, .skill-card, .project-card, .service-card, .journey-item, .github-card, .achievement-card, .contact-links"
+  );
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
         });
-    }
-
-
-    // 3. MOBILE NAVIGATION
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    function closeMobileMenu() {
-        if (!navLinks || !menuToggle) return;
-
-        navLinks.classList.remove("show");
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-    }
-
-    if (menuToggle && navLinks) {
-
-        menuToggle.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("show");
-
-            menuToggle.textContent = isOpen ? "✕" : "☰";
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-        });
-
-        document.querySelectorAll(".nav-links a").forEach(link => {
-            link.addEventListener("click", closeMobileMenu);
-        });
-
-        document.addEventListener("click", event => {
-            const clickedInsideMenu = navLinks.contains(event.target);
-            const clickedToggle = menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
-                closeMobileMenu();
-            }
-        });
-
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
-                closeMobileMenu();
-            }
-        });
-
-        window.addEventListener("resize", () => {
-            if (window.innerWidth > 700) {
-                closeMobileMenu();
-            }
-        });
-    }
-
-
-    // 4. SCROLL REVEAL ANIMATIONS
-
-    const revealElements = document.querySelectorAll(
-        ".section-heading, .about-content, .skill-card, .project-card, .service-card, .journey-item, .github-card, .achievement-card, .contact-links"
+      },
+      { threshold: 0.12 }
     );
 
-    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    revealElements.forEach(element => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+  } else {
+    revealElements.forEach(element => element.classList.add("visible"));
+  }
 
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
+  // CURRENT YEAR
+  const currentYear = document.getElementById("currentYear");
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+  }
 
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-        revealElements.forEach(element => {
-            element.classList.add("reveal");
-            revealObserver.observe(element);
-        });
-
-    } else {
-        revealElements.forEach(element => {
-            element.classList.add("visible");
-        });
-    }
-
-
-    // 5. CURRENT YEAR
-
-    const currentYear = document.getElementById("currentYear");
-
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-    }
-
-
-    // 6. CONSOLE MESSAGE
-
-    console.log(
-        "Bhumi's Professional Portfolio Loaded Successfully!"
-    );
-
+  console.log("Bhumi's Professional Portfolio Loaded Successfully!");
 });
